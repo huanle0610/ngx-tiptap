@@ -23,10 +23,7 @@ export class SimpleEditorComponent implements OnDestroy {
     `;
 
   editor = new Editor({
-    extensions: [
-      StarterKit,
-      Placeholder,
-    ],
+    extensions: [StarterKit, Placeholder],
     editorProps: {
       attributes: {
         class: 'p-2 border-black border-2 rounded-b-md outline-none',

@@ -22,10 +22,7 @@ describe('NgxTiptapDirective', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [
-        TestComponent,
-        TiptapEditorDirective,
-      ],
+      imports: [TestComponent, TiptapEditorDirective],
       providers: [
         {
           provide: ElementRef,
@@ -74,11 +71,7 @@ describe('NgxTiptapDirective: FormsModule', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [
-        FormsModule,
-        TestFormComponent,
-        TiptapEditorDirective,
-      ],
+      imports: [FormsModule, TestFormComponent, TiptapEditorDirective],
       providers: [
         {
           provide: ElementRef,
@@ -124,7 +117,13 @@ describe('NgxTiptapDirective: FormsModule', () => {
   });
 
   it('should update the model when directly updated using editor commands', async () => {
-    component.editor().chain().setContent('Hello World!', true).run();
+    component
+      .editor()
+      .chain()
+      .setContent('Hello World!', {
+        emitUpdate: true,
+      })
+      .run();
 
     fixture.detectChanges();
     await fixture.whenStable();
@@ -133,7 +132,13 @@ describe('NgxTiptapDirective: FormsModule', () => {
   });
 
   it('should not update the model when emitUpdate is set to false', async () => {
-    component.editor().chain().setContent('Hello World!', false).run();
+    component
+      .editor()
+      .chain()
+      .setContent('Hello World!', {
+        emitUpdate: false,
+      })
+      .run();
 
     fixture.detectChanges();
     await fixture.whenStable();
@@ -142,9 +147,12 @@ describe('NgxTiptapDirective: FormsModule', () => {
   });
 
   it('should update the model when marks are toggled directly using editor commands', async () => {
-    component.editor()
+    component
+      .editor()
       .chain()
-      .setContent('Hello World!', true)
+      .setContent('Hello World!', {
+        emitUpdate: true,
+      })
       .selectAll()
       .setBold()
       .run();
@@ -180,10 +188,12 @@ describe('NgxTiptapDirective: FormsModule', () => {
       content: [
         {
           type: 'paragraph',
-          content: [{
-            type: 'text',
-            text: 'Hello world!',
-          }],
+          content: [
+            {
+              type: 'text',
+              text: 'Hello world!',
+            },
+          ],
         },
       ],
     });
@@ -202,7 +212,7 @@ describe('NgxTiptapDirective: Reactive FormsModule', () => {
       <form [formGroup]="form">
         <div tiptap [editor]="editor" formControlName="content"></div>
       </form>
-      `,
+    `,
     imports: [ReactiveFormsModule, FormsModule, TiptapEditorDirective],
   })
   class TestComponent {
@@ -224,11 +234,7 @@ describe('NgxTiptapDirective: Reactive FormsModule', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [
-        ReactiveFormsModule,
-        TiptapEditorDirective,
-        TestComponent,
-      ],
+      imports: [ReactiveFormsModule, TiptapEditorDirective, TestComponent],
       providers: [
         {
           provide: ElementRef,

@@ -1,5 +1,12 @@
 import {
-  AfterViewInit, ChangeDetectorRef, Directive, ElementRef, forwardRef, OnInit, Renderer2, inject,
+  AfterViewInit,
+  ChangeDetectorRef,
+  Directive,
+  ElementRef,
+  forwardRef,
+  OnInit,
+  Renderer2,
+  inject,
   input,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -7,13 +14,14 @@ import { Content, Editor, type EditorEvents } from '@tiptap/core';
 
 @Directive({
   selector: 'tiptap[editor], [tiptap][editor], tiptap-editor[editor], [tiptapEditor][editor]',
-  providers: [{
-    provide: NG_VALUE_ACCESSOR,
-    useExisting: forwardRef(() => TiptapEditorDirective),
-    multi: true,
-  }],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => TiptapEditorDirective),
+      multi: true,
+    },
+  ],
 })
-
 export class TiptapEditorDirective implements OnInit, AfterViewInit, ControlValueAccessor {
   protected elRef = inject<ElementRef<HTMLElement>>(ElementRef);
   protected renderer = inject(Renderer2);
@@ -22,13 +30,23 @@ export class TiptapEditorDirective implements OnInit, AfterViewInit, ControlValu
   readonly editor = input.required<Editor>();
   readonly outputFormat = input<'json' | 'html'>('html');
 
-  protected onChange: (value: Content) => void = () => { /** */ };
-  protected onTouched: () => void = () => { /** */ };
+  protected onChange: (value: Content) => void = () => {
+    /** */
+  };
+
+  protected onTouched: () => void = () => {
+    /** */
+  };
 
   // Writes a new value to the element.
   // This methods is called when programmatic changes from model to view are requested.
   writeValue(value: Content): void {
-    this.editor().chain().setContent(value, false).run();
+    this.editor()
+      .chain()
+      .setContent(value, {
+        emitUpdate: false,
+      })
+      .run();
   }
 
   // Registers a callback function that is called when the control's value changes in the UI.
@@ -71,14 +89,16 @@ export class TiptapEditorDirective implements OnInit, AfterViewInit, ControlValu
     this.elRef.nativeElement.innerHTML = '';
 
     // insert the editor in the dom
-    this.elRef.nativeElement.append(...Array.from(editor.options.element.childNodes));
+    if (editor.options.element) {
+      this.elRef.nativeElement.append(...Array.from(editor.options.element.childNodes));
+    }
 
     // update the options for the editor
     editor.setOptions({ element: this.elRef.nativeElement });
 
     // update content to the editor
     if (innerHTML) {
-      editor.chain().setContent(innerHTML, false).run();
+      editor.chain().setContent(innerHTML).run();
     }
 
     // register blur handler to update `touched` property
